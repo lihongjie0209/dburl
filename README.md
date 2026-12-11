@@ -154,6 +154,7 @@ to `sql.Open`:
 | Google Spanner       | `spanner`       | `sp`                                             | [github.com/xo/dbimp/spanner][d-spanner] <sup>[¶][f-hosted]</sup>                           |
 | InfluxDB             | `influxdb`      | `in`, `influx`                                   | [github.com/xo/dbimp/influxdb][d-influxdb]                                                  |
 | InfluxDB InfluxQL    | `influxql`      | `iq`                                             | [github.com/xo/dbimp/influxdb][d-influxql]                                                  |
+| KingbaseES           | `kingbase`      | `ki`                                             | [kingbase.com/gokb][d-kingbase]                                                             |
 | Kubernetes           | `k8s`           | `k`, `k8`, `kc`, `kube`, `kubernetes`            | [github.com/xo/dbfwd][d-k8s]                                                                |
 | libSQL               | `libsql`        | `ls`, `turso`                                    | [github.com/xo/dbimp/libsql][d-libsql]                                                      |
 | ModernC SQLite3      | `moderncsqlite` | `mq`, `modernsqlite`                             | [modernc.org/sqlite][d-moderncsqlite] <sup>[§][f-embedded]</sup>                            |
@@ -204,6 +205,7 @@ to `sql.Open`:
 [d-influxdb]: https://github.com/xo/dbimp
 [d-influxql]: https://github.com/xo/dbimp
 [d-k8s]: https://github.com/xo/dbfwd
+[d-kingbase]: https://www.kingbase.com.cn/download.html
 [d-libsql]: https://github.com/xo/dbimp
 [d-maxcompute]: https://github.com/xo/dbimp
 [d-memsql]: https://github.com/go-sql-driver/mysql

@@ -493,6 +493,16 @@ func BaseSchemes() []Scheme {
 			Dialect:    "hive",
 		},
 		{
+			Name:       "kingbase",
+			Generator:  GenScheme("kingbase"),
+			Desc:       "KingbaseES",
+			Home:       "https://www.kingbase.com.cn",
+			GoPackage:  "kingbase.com/gokb",
+			DriverURL:  "https://www.kingbase.com.cn/download.html",
+			Deployment: DeploymentServer,
+			Dialect:    "kingbase",
+		},
+		{
 			Name:       "impala",
 			Generator:  GenImpala,
 			Desc:       "Apache Impala",

@@ -3385,3 +3385,18 @@ scheme, so the driver table in the README does not list it.
 The `sqlite3wasm` session suggested that files should not resolve to the
 driver. Ken asked for the same design as D76 and approved it on 2026-12-11, so
 files resolve. v0.60.0 carries it.
+
+### D81. Kingbase uses the native gokb driver. Proposed.
+
+The kingbase scheme opens kingbase.com/gokb, the official native driver.
+The source pinned by usql is V009R003C018B0003, distributed in the kbsync
+mirror at commit 97b55683bc24. It registers the name kingbase.
+
+NewConnector accepts kingbase:// URLs and key=value strings. ParseURL reads
+the database from the path and query values with net/url. GenScheme rewrites
+the scheme and supplies localhost. The driver supplies port 54321, so the
+generator supplies no port and changes no TLS option. The automatic short
+alias is ki. No extra spelling is advertised.
+
+The native driver connects to the supplied KingbaseES V8 image. The parser
+cases cover credentials, an explicit port, IPv6 and query values.
