@@ -89,6 +89,7 @@ if D11 amends D4, then D4 says so too.
 | [D77](#d77-a-client-can-give-a-default-application-name-to-the-postgresql-schemes) | Decided |
 | [D78](#d78-the-short-alias-of-a-scheme-starts-its-name) | Decided |
 | [D79](#d79-the-sqlite-schemes-set-no-time-zone-option) | Decided |
+| [D81](#d81-kingbase-uses-the-native-gokb-driver-proposed) | Proposed |
 | [D80](#d80-the-build-tag-duckdbwasm-replaces-the-duckdb-scheme) | Decided |
 
 ### D1. The module depends on the standard library and nothing else. Decided.
@@ -3385,3 +3386,21 @@ scheme, so the driver table in the README does not list it.
 The `sqlite3wasm` session suggested that files should not resolve to the
 driver. Ken asked for the same design as D76 and approved it on 2026-12-11, so
 files resolve. v0.60.0 carries it.
+
+### D81. Kingbase uses the native gokb driver. Proposed.
+
+The kingbase scheme opens kingbase.com/gokb, the official native driver.
+The source pinned by usql is V009R003C018B0003, distributed in the kbsync
+mirror at commit 97b55683bc24. It registers the name kingbase.
+
+NewConnector accepts kingbase:// URLs and key=value strings. ParseURL reads
+the database from the path and query values with net/url. GenScheme rewrites
+the scheme and supplies localhost. The driver supplies port 54321, so the
+generator supplies no port and changes no TLS option. The automatic short
+alias is ki. No extra spelling is advertised.
+
+The native driver connects to the supplied KingbaseES V8 image. The parser
+cases cover credentials, an explicit port, IPv6 and query values.
+
+The driver reads application_name, so WithApplicationName supplies that key
+when the caller asks for a default. An explicit URL value wins.

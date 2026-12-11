@@ -158,6 +158,7 @@ func TestParseDialect(t *testing.T) {
 		{`crate://host/db`, "cratedb", "pgx", "cratedb"},
 		{`rs://host/db`, "redshift", "pgx", "redshift"},
 		{`mysql://host/db`, "mysql", "mysql", "mysql"},
+		{`ki://host/db`, "kingbase", "kingbase", "kingbase"},
 		{`tidb://host/db`, "tidb", "mysql", "tidb"},
 		{`memsql://host/db`, "memsql", "mysql", "memsql"},
 		{`vt://host/db`, "vitess", "mysql", "vitess"},
@@ -436,6 +437,12 @@ func TestParse(t *testing.T) {
 		exp  string
 		path string
 	}{
+		{`kingbase:`, `kingbase`, `kingbase://localhost`, ``},
+		{`kingbase://db.example/test`, `kingbase`, `kingbase://db.example/test`, ``},
+		{`kingbase://user:p%40ss@db.example:54322/test?sslmode=disable`, `kingbase`, `kingbase://user:p%40ss@db.example:54322/test?sslmode=disable`, ``},
+		{`ki://user@localhost/test`, `kingbase`, `kingbase://user@localhost/test`, ``},
+		{`kingbase://[::1]:54321/test?application_name=a+b`, `kingbase`, `kingbase://[::1]:54321/test?application_name=a+b`, ``},
+
 		{
 			`pg:`,
 			`pgx`,
@@ -2569,6 +2576,9 @@ func TestParseApplicationName(t *testing.T) {
 	tests := []struct {
 		s, driver, dsn string
 	}{
+		{`kingbase://host/db`, `kingbase`, `kingbase://host/db?application_name=usql`},
+		{`ki://host/db?application_name=mine`, `kingbase`, `kingbase://host/db?application_name=mine`},
+		{`ki://host/db?application_name=`, `kingbase`, `kingbase://host/db?application_name=usql`},
 		{`postgres://host/db`, `pgx`, `postgres://host/db?application_name=usql`},
 		{`pg://host/db?application_name=mine`, `pgx`, `postgres://host/db?application_name=mine`},
 		{`pg://host/db?application_name=`, `pgx`, `postgres://host/db?application_name=usql`},
