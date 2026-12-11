@@ -2576,6 +2576,9 @@ func TestParseApplicationName(t *testing.T) {
 	tests := []struct {
 		s, driver, dsn string
 	}{
+		{`kingbase://host/db`, `kingbase`, `kingbase://host/db?application_name=usql`},
+		{`ki://host/db?application_name=mine`, `kingbase`, `kingbase://host/db?application_name=mine`},
+		{`ki://host/db?application_name=`, `kingbase`, `kingbase://host/db?application_name=usql`},
 		{`postgres://host/db`, `pgx`, `postgres://host/db?application_name=usql`},
 		{`pg://host/db?application_name=mine`, `pgx`, `postgres://host/db?application_name=mine`},
 		{`pg://host/db?application_name=`, `pgx`, `postgres://host/db?application_name=usql`},

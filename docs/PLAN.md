@@ -89,6 +89,7 @@ if D11 amends D4, then D4 says so too.
 | [D77](#d77-a-client-can-give-a-default-application-name-to-the-postgresql-schemes) | Decided |
 | [D78](#d78-the-short-alias-of-a-scheme-starts-its-name) | Decided |
 | [D79](#d79-the-sqlite-schemes-set-no-time-zone-option) | Decided |
+| [D81](#d81-kingbase-uses-the-native-gokb-driver-proposed) | Proposed |
 | [D80](#d80-the-build-tag-duckdbwasm-replaces-the-duckdb-scheme) | Decided |
 
 ### D1. The module depends on the standard library and nothing else. Decided.
@@ -3400,3 +3401,6 @@ alias is ki. No extra spelling is advertised.
 
 The native driver connects to the supplied KingbaseES V8 image. The parser
 cases cover credentials, an explicit port, IPv6 and query values.
+
+The driver reads application_name, so WithApplicationName supplies that key
+when the caller asks for a default. An explicit URL value wins.

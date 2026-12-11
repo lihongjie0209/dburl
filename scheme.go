@@ -69,8 +69,8 @@ type Scheme struct {
 	Defaults map[string]string
 	// ApplicationName reports that the driver reads the query option
 	// application_name, and that [Parse] can add a name to the URL with
-	// [WithApplicationName]. It is set for the PostgreSQL schemes whose drivers
-	// read the key, pgx and pq (D77).
+	// [WithApplicationName]. Drivers such as pgx, pq and gokb read this key
+	// (D77).
 	ApplicationName bool
 	// Dialect is the Name of the scheme that is canonical for the database
 	// product, which is this scheme's own Name when it is the canonical one.
@@ -493,14 +493,15 @@ func BaseSchemes() []Scheme {
 			Dialect:    "hive",
 		},
 		{
-			Name:       "kingbase",
-			Generator:  GenScheme("kingbase"),
-			Desc:       "KingbaseES",
-			Home:       "https://www.kingbase.com.cn",
-			GoPackage:  "kingbase.com/gokb",
-			DriverURL:  "https://www.kingbase.com.cn/download.html",
-			Deployment: DeploymentServer,
-			Dialect:    "kingbase",
+			Name:            "kingbase",
+			ApplicationName: true,
+			Generator:       GenScheme("kingbase"),
+			Desc:            "KingbaseES",
+			Home:            "https://www.kingbase.com.cn",
+			GoPackage:       "kingbase.com/gokb",
+			DriverURL:       "https://www.kingbase.com.cn/download.html",
+			Deployment:      DeploymentServer,
+			Dialect:         "kingbase",
 		},
 		{
 			Name:       "impala",
