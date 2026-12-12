@@ -493,6 +493,17 @@ func BaseSchemes() []Scheme {
 			Dialect:    "hive",
 		},
 		{
+			Name:       "dm",
+			Generator:  GenDm,
+			Aliases:    []string{"dameng", "dm8"},
+			Desc:       "Dameng",
+			Home:       "https://www.dameng.com",
+			GoPackage:  "dm",
+			DriverURL:  "https://eco.dameng.com/document/dm/zh-cn/pm/go-rogramming-guide.html",
+			Deployment: DeploymentServer,
+			Dialect:    "dm",
+		},
+		{
 			Name:            "kingbase",
 			ApplicationName: true,
 			Generator:       GenScheme("kingbase"),

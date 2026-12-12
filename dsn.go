@@ -37,6 +37,46 @@ func GenScheme(scheme string) func(*URL) (string, string, error) {
 	}
 }
 
+// GenDm writes the raw credentials and query values that the native Dameng
+// driver reads. An explicit port preserves the host in the native parser.
+func GenDm(u *URL) (string, string, error) {
+	if u.User == nil || u.User.Username() == "" {
+		return "", "", ErrMissingUser
+	}
+	values, err := url.ParseQuery(u.RawQuery)
+	if err != nil {
+		return "", "", fmt.Errorf("%w: %w", ErrInvalidQuery, err)
+	}
+	for key, entries := range values {
+		if strings.ContainsAny(key, "&=?") {
+			return "", "", ErrInvalidQuery
+		}
+		for _, value := range entries {
+			if strings.ContainsAny(value, "&?") {
+				return "", "", ErrInvalidQuery
+			}
+		}
+	}
+	query, err := url.QueryUnescape(u.RawQuery)
+	if err != nil {
+		return "", "", fmt.Errorf("%w: %w", ErrInvalidQuery, err)
+	}
+	host, port := u.Hostname(), u.Port()
+	if host == "" {
+		host = "localhost"
+	}
+	if port == "" {
+		port = "5236"
+	}
+	host = net.JoinHostPort(host, port)
+	password, _ := u.User.Password()
+	dsn := "dm://" + u.User.Username() + ":" + password + "@" + host + u.Path
+	if query != "" || strings.Contains(dsn, "?") {
+		dsn += "?" + query
+	}
+	return dsn, "", nil
+}
+
 // GenSchemeHost returns a generator that rewrites only the scheme, as
 // [GenScheme] does, and that returns [ErrMissingHost] when the URL names no
 // host. It is for a scheme whose host is not a server, such as the project of

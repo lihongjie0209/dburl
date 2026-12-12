@@ -90,6 +90,7 @@ if D11 amends D4, then D4 says so too.
 | [D78](#d78-the-short-alias-of-a-scheme-starts-its-name) | Decided |
 | [D79](#d79-the-sqlite-schemes-set-no-time-zone-option) | Decided |
 | [D81](#d81-kingbase-uses-the-native-gokb-driver-proposed) | Proposed |
+| [D82](#d82-dameng-uses-the-native-driver-for-local-testing-proposed) | Proposed |
 | [D80](#d80-the-build-tag-duckdbwasm-replaces-the-duckdb-scheme) | Decided |
 
 ### D1. The module depends on the standard library and nothing else. Decided.
@@ -3404,3 +3405,22 @@ cases cover credentials, an explicit port, IPv6 and query values.
 
 The driver reads application_name, so WithApplicationName supplies that key
 when the caller asks for a default. An explicit URL value wins.
+
+### D82. Dameng uses the native driver for local testing. Proposed.
+
+The dm scheme opens the official native dm driver. Its source is version
+8.1.5.88, built on 2026-09-23, in the vendor go-20260923.zip archive.
+The driver is selected through a local module replacement for feasibility tests.
+This change does not publish or redistribute the driver.
+
+The parser requires a dm:// prefix and an @ separator. It reads raw user
+information and raw query values without URL decoding. GenDm writes the
+values decoded by dburl and supplies localhost and port 5236. The parser
+loses the host when the port is absent, so the generator supplies it. A path
+names the schema. The observed aliases are dameng and dm8.
+
+The generator rejects query values containing an ampersand or question mark.
+It also rejects query keys containing those characters or an equals sign.
+The native parser silently splits such values into other connection options.
+A question mark in credentials needs a trailing query separator,
+so GenDm emits that separator even when the query is empty.
